@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller Torque · Mecánica automotriz</title>
+<meta name="description" content="Taller mecánico en Maipú. Mantención, frenos, scanner y revisión técnica. Cotiza por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--yellow:#ffc21a;--black:#141414;--dark:#1f1f1f;--gray:#f2f2f0;--line:#e2e2de;--muted:#6b6b66}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Roboto,system-ui,sans-serif;color:var(--black);background:#fff;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+  .demo{background:var(--black);color:var(--yellow);text-align:center;font-size:13px;font-weight:500;padding:6px 10px}
+  .topbar{background:var(--yellow);font-size:14px;font-weight:500}
+  .topbar .wrap{display:flex;justify-content:space-between;padding-top:8px;padding-bottom:8px;gap:12px;flex-wrap:wrap}
+  header{background:var(--black);color:#fff;position:sticky;top:0;z-index:20}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{font-family:Oswald,sans-serif;font-size:26px;font-weight:700;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+  .logo svg{width:30px;height:30px;fill:var(--yellow)}
+  nav a{margin-left:26px;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:#cfcfcf}
+  nav a:hover{color:var(--yellow)}
+  .btn{display:inline-block;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px;background:var(--yellow);color:var(--black);padding:14px 28px;font-size:16px;border:2px solid var(--yellow);transition:.2s}
+  .btn:hover{background:transparent;color:var(--yellow)}
+  .btn.dark{background:var(--black);border-color:var(--black);color:var(--yellow)}
+  .btn.dark:hover{background:transparent;color:var(--black)}
+  .hero{background:var(--black);color:#fff;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:0;bottom:0;width:55%;
+    background:repeating-linear-gradient(-45deg,var(--yellow) 0 26px,var(--black) 26px 52px);opacity:.12;transform:skewX(-12deg)}
+  .hero .wrap{position:relative;z-index:1;padding-top:100px;padding-bottom:110px}
+  h1{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:clamp(42px,7vw,84px);line-height:1;max-width:760px}
+  h1 span{color:var(--yellow)}
+  .hero p{color:#c9c9c9;font-size:19px;max-width:560px;margin:24px 0 36px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--yellow)}
+  .stats div{padding:28px 22px;text-align:center;border-right:2px solid rgba(0,0,0,.12)}
+  .stats div:last-child{border-right:0}
+  .stats strong{display:block;font-family:Oswald,sans-serif;font-size:38px;line-height:1}
+  .stats span{font-size:14px;font-weight:500}
+  section{padding:90px 0}
+  .tag{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:2px;color:var(--muted);font-size:14px}
+  h2{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:clamp(32px,4.5vw,48px);line-height:1.1;margin:6px 0 14px}
+  h2::after{content:"";display:block;width:70px;height:6px;background:var(--yellow);margin-top:14px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+  .svc{border:2px solid var(--line);padding:30px;transition:.2s;background:#fff}
+  .svc:hover{border-color:var(--black);transform:translateY(-4px);box-shadow:8px 8px 0 var(--yellow)}
+  .svc .ic{width:54px;height:54px;background:var(--black);display:grid;place-items:center;margin-bottom:18px}
+  .svc .ic svg{width:28px;height:28px;stroke:var(--yellow);fill:none;stroke-width:2}
+  .svc h3{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:22px}
+  .svc p{color:var(--muted);font-size:15px;margin-top:6px}
+  .svc .from{margin-top:14px;font-weight:700}
+  .gray{background:var(--gray)}
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .why ul{list-style:none;margin-top:26px}
+  .why li{padding:12px 0 12px 38px;position:relative;border-bottom:1px solid var(--line);font-weight:500}
+  .why li::before{content:"";position:absolute;left:0;top:15px;width:22px;height:22px;background:var(--yellow);
+    clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
+  .photo{aspect-ratio:4/3;background:linear-gradient(135deg,#2b2b2b,#0d0d0d);position:relative;display:flex;align-items:flex-end;padding:20px;color:#aaa;font-size:14px}
+  .photo::before{content:"";position:absolute;top:-14px;left:-14px;width:110px;height:110px;background:var(--yellow);z-index:-1}
+  .photo-wrap{position:relative;z-index:0}
+  .info{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;margin-top:46px}
+  .box{background:var(--black);color:#fff;padding:34px}
+  .box h3{font-family:Oswald,sans-serif;text-transform:uppercase;color:var(--yellow);font-size:22px;margin-bottom:12px}
+  .box table{width:100%;border-collapse:collapse;margin-bottom:26px}
+  .box td{padding:9px 0;border-bottom:1px solid #333;font-size:15px}
+  .box td:last-child{text-align:right;color:#bdbdbd}
+  .box p{font-size:15px;color:#d0d0d0;margin-bottom:6px}
+  .map iframe{width:100%;height:100%;min-height:340px;border:0}
+  footer{background:var(--black);color:#9a9a9a;font-size:13px;padding:26px 0}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .wa{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:30}
+  .wa svg{width:32px;height:32px;fill:#fff}
+  @media (max-width:860px){
+    nav{display:none}
+    .grid{grid-template-columns:1fr}
+    .why,.info{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    .stats div{border-right:0;border-bottom:2px solid rgba(0,0,0,.12)}
+    .hero .wrap{padding-top:70px;padding-bottom:80px}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+<div class="demo">Sitio de demostración · Diseño de ejemplo para portafolio</div>
+<div class="topbar"><div class="wrap"><span>Lun a Vie 8:30 – 18:30 · Sáb 9:00 – 14:00</span><span>WhatsApp +56 9 0000 0000</span></div></div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm9 5.1v-3.2l-2.4-.5a7 7 0 0 0-.7-1.7l1.4-2-2.3-2.3-2 1.4a7 7 0 0 0-1.7-.7L13.6 2h-3.2l-.5 2.6a7 7 0 0 0-1.7.7l-2-1.4-2.3 2.3 1.4 2a7 7 0 0 0-.7 1.7L2 10.4v3.2l2.6.5c.2.6.4 1.2.7 1.7l-1.4 2 2.3 2.3 2-1.4c.5.3 1.1.5 1.7.7l.5 2.6h3.2l.5-2.6c.6-.2 1.2-.4 1.7-.7l2 1.4 2.3-2.3-1.4-2c.3-.5.5-1.1.7-1.7l2.4-.5Z"/></svg>Taller Torque</a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div class="tag" style="color:var(--yellow)">Mecánica automotriz · Maipú</div>
+    <h1>Tu auto en <span>buenas manos</span>, con precio claro.</h1>
+    <p>Diagnóstico con scanner, mantenciones y frenos. Te enviamos el presupuesto por WhatsApp antes de tocar tu auto.</p>
+    <div class="cta">
+      <a class="btn" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20cotizar%20una%20mantenci%C3%B3n" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+      <a class="btn" style="background:transparent;color:#fff;border-color:#555" href="#servicios">Ver servicios</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div><strong>15+</strong><span>años de experiencia</span></div>
+  <div><strong>Todas</strong><span>las marcas</span></div>
+  <div><strong>3 meses</strong><span>de garantía en mano de obra</span></div>
+</div>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="tag">Lo que hacemos</div>
+    <h2>Servicios</h2>
+    <div class="grid">
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Scanner y diagnóstico</h3><p>Lectura de fallas electrónicas y testigos encendidos.</p><div class="from">Desde $20.000</div></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v6M8 7l4 4 4-4M5 21h14l-2-8H7z"/></svg></div><h3>Mantención</h3><p>Cambio de aceite, filtros y revisión de niveles según kilometraje.</p><div class="from">Desde $45.000</div></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Frenos</h3><p>Pastillas, discos y líquido de frenos con repuestos de calidad.</p><div class="from">Desde $35.000</div></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V9l6-4 6 4v9M10 18v-5h4v5"/></svg></div><h3>Pre revisión técnica</h3><p>Revisamos tu auto antes de la planta para que pases a la primera.</p><div class="from">Desde $15.000</div></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M7 12h10"/></svg></div><h3>Suspensión</h3><p>Amortiguadores, bujes y terminales. Alineación incluida.</p><div class="from">Cotiza tu caso</div></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Electricidad</h3><p>Batería, alternador, motor de partida y luces.</p><div class="from">Cotiza tu caso</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros" class="gray">
+  <div class="wrap why">
+    <div>
+      <div class="tag">Por qué elegirnos</div>
+      <h2>Sin sorpresas en la cuenta</h2>
+      <p style="color:var(--muted)">Somos un taller de barrio con trato directo. Hablas con el mismo mecánico que trabaja en tu auto.</p>
+      <ul>
+        <li>Presupuesto por escrito antes de empezar</li>
+        <li>Te mostramos las piezas que cambiamos</li>
+        <li>Fotos del avance por WhatsApp</li>
+        <li>Aceptamos tarjetas y transferencia</li>
+      </ul>
+    </div>
+    <div class="photo-wrap"><div class="photo">Aquí va una foto real del taller</div></div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="tag">Encuéntranos</div>
+    <h2>Contacto</h2>
+    <div class="info">
+      <div class="box">
+        <h3>Horario</h3>
+        <table>
+          <tr><td>Lunes a viernes</td><td>8:30 – 18:30</td></tr>
+          <tr><td>Sábado</td><td>9:00 – 14:00</td></tr>
+          <tr><td>Domingo</td><td>Cerrado</td></tr>
+        </table>
+        <h3>Datos</h3>
+        <p>Calle Ejemplo 567, Maipú</p>
+        <p>WhatsApp: +56 9 0000 0000</p>
+        <p>contacto@tallertorque.cl</p>
+        <p style="margin-top:22px"><a class="btn" href="https://wa.me/56900000000" target="_blank" rel="noopener">Agendar hora</a></p>
+      </div>
+      <div class="map"><iframe src="https://maps.google.com/maps?q=Maip%C3%BA%2C%20Santiago%2C%20Chile&z=14&output=embed" loading="lazy" title="Mapa"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Taller Torque</span><span>Sitio de demostración</span></div></footer>
+
+<a class="wa" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20cotizar" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3.2 29l7.3-1.9c1.8 1 3.9 1.5 5.9 1.5h.1c7 0 12.7-5.7 12.7-12.6 0-3.4-1.3-6.5-3.7-8.9A12.6 12.6 0 0 0 16 3Zm0 23.2c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.3 9.8 10.1 5.1 16 5.1c2.8 0 5.5 1.1 7.5 3.1s3.1 4.6 3.1 7.5c0 5.8-4.8 10.5-10.6 10.5Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4Z"/></svg>
+</a>
+</body>
+</html>
